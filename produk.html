@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar Produk</title>
+    <link rel="stylesheet" href="style_home.css" />
+  </head>
+  <body>
+  </head>
+
+    <header>
+      <nav class="navbar">
+        <a href="index.html">Beranda</a>
+        <a href="#">Produk</a>
+        <a href="#">Keranjang</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+
+            <h1 class="judul"></h1>
+      <h2 class="subjudul">Daftar Produk</h2>
+
+    </header>
+          <main>
+      <section class="produk-container">
+        <!-- Produk 1 -->
+        <div class="produk">
+          <img src="produk kue/kue kacang.jfif" alt="Kue Nastar" />
+          <h3>Kue kacang</h3>
+          <p class="harga">Rp 85.000</p>
+          <button class="tambah-btn">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="produk">
+          <img src="produk kue/kue kering coklat.jfif" alt="Kue Kastengel" />
+          <h3>Kue kering coklat</h3>
+          <p class="harga">Rp 80.000</p>
+          <button class="tambah-btn">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="produk">
+          <img src="produk kue/kue kering kurma.jfif" alt="Kue Putri Salju" />
+          <h3>Kue kering kurma</h3>
+          <p class="harga">Rp 120.000</p>
+          <button class="tambah-btn">Tambah ke Keranjang</button>
+        </div>
+               <!-- Produk 4 -->
+        <div class="produk">
+          <img src="produk kue/kue nastar.jfif" alt="Kue Coklat" />
+          <h3>Kue nastar</h3>
+          <p class="harga">Rp 100.000</p>
+          <button class="tambah-btn">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- Produk 5 -->
+        <div class="produk">
+          <img src="produk kue/kue salju.jfif" alt="Kue Kacang" />
+          <h3>Kue salju</h3>
+          <p class="harga">Rp 100.000</p>
+          <button class="tambah-btn">Tambah ke Keranjang</button>
+        </div>
+      </section>
+
+      <!-- Notifikasi -->
+      <div id="notif" class="notif">Berhasil ditambahkan ke keranjang!</div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        document.getElementById("beliSekarang").addEventListener("click", () => {
+  const notif = document.getElementById("notifBeli");
+
+  if (keranjang.length === 0) {
+    notif.innerText = "Keranjang masih kosong!";
+  } else {
+    notif.innerText = "Pesanan kamu akan segera diproses!";
+    // 👉 Di sini nanti bisa redirect ke halaman checkout kalau mau
+    // window.location.href = "checkout.html";
+  }
+
+  notif.classList.add("muncul");
+  setTimeout(() => {
+    notif.classList.remove("muncul");
+  }, 2000);
+});
+
+      const tombol = document.querySelectorAll(".tambah-btn");
+      const notif = document.getElementById("notif");
+
+      tombol.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nama = btn.parentElement.querySelector("h3").innerText;
+          showNotif(`${nama} berhasil ditambahkan ke keranjang!`);
+        });
+      });
+
+      function showNotif(pesan) {
+        notif.innerText = pesan;
+        notif.classList.add("muncul");
+        setTimeout(() => {
+          notif.classList.remove("muncul");
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>
+ 

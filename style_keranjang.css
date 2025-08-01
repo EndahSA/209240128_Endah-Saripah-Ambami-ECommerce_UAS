@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+}
+
+.judul {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.keranjang-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.1),
+    0 6px 12px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.03);
+  overflow-x: auto;
+}
+
+.tabel-keranjang {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.tabel-keranjang th,
+.tabel-keranjang td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.tabel-keranjang th {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.total-label {
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.1rem;
+  background-color: #fafafa;
+}
+
+/* Tombol + - jumlah */
+.qty-btn {
+  padding: 5px 10px;
+  margin: 0 5px;
+  border: none;
+  background-color: #1976d2;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.qty-btn:hover {
+  background-color: #0d47a1;
+}
+
+/* Tombol hapus per produk */
+.hapus-btn {
+  padding: 5px 10px;
+  background-color: #e53935;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.hapus-btn:hover {
+  background-color: #b71c1c;
+}
+
+/* Tombol kosongkan keranjang */
+#hapusSemua {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #9e9e9e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#hapusSemua:hover {
+  background-color: #616161;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .tabel-keranjang th,
+  .tabel-keranjang td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .qty-btn,
+  .hapus-btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+
+  #hapusSemua {
+    width: 100%;
+  }
+}
+
+.notif {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #4caf50;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.notif.muncul {
+  opacity: 1;
+  transform: translateY(0);
+}
+#beliSekarang {
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 10px 20px;
+  background-color: #43a047;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#beliSekarang:hover {
+  background-color: #2e7d32;
+}
+
+/* Notifikasi beli */
+#notifBeli {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #388e3c;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+#notifBeli.muncul {
+  opacity: 1;
+  transform: translateY(0);
+}
